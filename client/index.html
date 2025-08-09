@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberChat - Tham Gia</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #4a4a6a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .logo span:first-child {
+            color: #5b7dff;
+        }
+
+        .logo span:last-child {
+            color: #ff5c5c;
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        /* Tablet Image */
+        .tablet img {
+            width: 250px;
+            border-radius: 10px;
+        }
+
+        /* Form Box */
+        .form-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            width: 300px;
+        }
+
+        .form-box h2 {
+            text-align: center;
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .input-group span {
+            background: #f0f0f0;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: #e74c3c;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <link rel="stylesheet" href="./css/index.css"/>
+</head>
+<body>
+    <!-- Logo -->
+    <div class="logo">
+        <span>Cyber</span><span>Chat</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Tablet Image -->
+        <div class="tablet">
+            <img src="https://i.imgur.com/7yUvePI.png" alt="Tablet">
+        </div>
+
+        <!-- Join Form -->
+        <div class="form-box">
+            <h2>Tham Gia Phòng</h2>
+            <form id="joinForm">
+                <div class="input-group">
+                    <span><i class="fas fa-comments"></i></span>
+                    <input type="text" id="room" placeholder="Phòng" value="Node26" required>
+                </div>
+                <div class="input-group">
+                    <span><i class="fas fa-user"></i></span>
+                    <input type="text" id="username" placeholder="Tên người dùng" value="Dan" required>
+                </div>
+                <button class="btn" type="submit">Tham Gia</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Khi bấm "Tham Gia" -> chuyển sang chat.html kèm query string
+        document.getElementById('joinForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const room = document.getElementById('room').value;
+            const username = document.getElementById('username').value;
+            window.location.href = `chat.html?room=${encodeURIComponent(room)}&username=${encodeURIComponent(username)}`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberChat - Phòng Chat</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: #4a4a6a;
+            color: white;
+            width: 250px;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo span:first-child {
+            color: #5b7dff;
+        }
+
+        .logo span:last-child {
+            color: #ff5c5c;
+        }
+
+        .room {
+            background-color: #222;
+            color: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .room:hover {
+            background-color: #333;
+        }
+
+        /* Main Chat Area */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Input Area */
+        .input-area {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .input-area button {
+            padding: 15px 20px;
+            border: none;
+            background-color: #4a4a6a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .input-area button:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <span>Cyber</span><span>Chat</span>
+        </div>
+        <div class="room">Cras justo odio</div>
+        <div class="room">Dapibus ac facilisis in</div>
+        <div class="room">Morbi leo risus</div>
+        <div class="room">Porta ac consectetur ac</div>
+        <div class="room">Vestibulum at eros</div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="chat-container">
+        <div class="messages" id="messages">
+            <!-- Tin nhắn sẽ xuất hiện ở đây -->
+        </div>
+        <div class="input-area">
+            <input type="text" id="messageInput" placeholder="Nhập tin nhắn...">
+            <button id="sendBtn">Gửi</button>
+            <button id="locationBtn">Gửi Vị Trí</button>
+        </div>
+    </div>
+
+    <script>
+        // Đọc room và username từ URL
+        const params = new URLSearchParams(window.location.search);
+        const room = params.get('room');
+        const username = params.get('username');
+
+        // Hiển thị thông tin trong console (bạn có thể tùy chỉnh để hiển thị trên UI)
+        console.log("Phòng:", room);
+        console.log("Tên người dùng:", username);
+
+        // Xử lý nút gửi tin nhắn
+        document.getElementById('sendBtn').addEventListener('click', () => {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            if (message) {
+                const messagesDiv = document.getElementById('messages');
+                const newMsg = document.createElement('div');
+                newMsg.textContent = `${username || "Ẩn danh"}: ${message}`;
+                messagesDiv.appendChild(newMsg);
+                messageInput.value = '';
+            }
+        });
+
+        // Xử lý nút gửi vị trí
+        document.getElementById('locationBtn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                alert('Trình duyệt không hỗ trợ định vị.');
+                return;
+            }
+            navigator.geolocation.getCurrentPosition((position) => {
+                const { latitude, longitude } = position.coords;
+                const messagesDiv = document.getElementById('messages');
+                const newMsg = document.createElement('div');
+                newMsg.innerHTML = `${username || "Ẩn danh"}: <a href="https://www.google.com/maps?q=${latitude},${longitude}" target="_blank">Vị trí của tôi</a>`;
+                messagesDiv.appendChild(newMsg);
+            });
+        });
+    </script>
+    <script type="module" src="./index.js"></script>
+</body>
+</html>
